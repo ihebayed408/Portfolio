@@ -64,6 +64,12 @@ test.describe('Ahmed OS portfolio', () => {
     await expect(terminal).toBeFocused()
   })
 
+  test('exposes Ahmed’s current LinkedIn profile in Contact', async ({ page }) => {
+    await page.getByRole('button', { name: 'Skip boot' }).click()
+    await page.locator('.dock:visible').getByRole('button', { name: 'Contact' }).click()
+    await expect(page.locator('.contact-action[href="https://www.linkedin.com/in/ahmed-iheb-ayed-99721022a/"]')).toHaveCount(1)
+  })
+
   test('uses the mobile full-screen app mode', async ({ page }, testInfo) => {
     await page.getByRole('button', { name: 'Skip boot' }).click()
     await page.getByRole('button', { name: 'Contact' }).last().click()

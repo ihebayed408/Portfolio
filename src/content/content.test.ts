@@ -13,4 +13,9 @@ describe('bilingual content', () => {
 
     expect(french.navigation.projects).toBe('Projects')
   })
+
+  it('uses Ahmed’s current LinkedIn profile URL', () => {
+    expect(content.en.contact.linkedin).toBe('linkedin.com/in/ahmed-iheb-ayed-99721022a/')
+    expect(content.fr.contact.linkedin).toBe('linkedin.com/in/ahmed-iheb-ayed-99721022a/')
+  })
 })
