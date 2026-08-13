@@ -55,7 +55,7 @@ export function App() {
   }, [preferences.bootSeen, state.bootComplete, updatePreferences])
 
   useEffect(() => {
-    if (state.bootComplete && state.windows.length === 0) dispatch({ type: 'open-app', appId: 'about' })
+    if (state.bootComplete && state.windows.length === 0) dispatch({ type: 'open-app', appId: 'terminal' })
   }, [state.bootComplete, state.windows.length])
 
   const skipBoot = () => dispatch({ type: 'skip-boot' })

@@ -33,7 +33,7 @@ The primary audience is recruiters and engineering managers hiring for Cloud, De
 A successful visitor experience is:
 
 1. The site becomes useful immediately and completes a short boot transition without blocking access.
-2. The Welcome app states Ahmed's name, target discipline, availability, and strongest evidence.
+2. The Terminal opens as the primary post-boot app and gives visitors a safe, discoverable way to explore Ahmed's profile.
 3. A visitor can open Projects, Experience, Skills, CV, or Contact from the dock in one action.
 4. A visitor can switch between English and French without a reload.
 5. A visitor can download the original CV or contact Ahmed within two actions.
@@ -48,7 +48,7 @@ The approved concept is an authentic Ubuntu-inspired desktop with:
 - A left-side dock with About, Projects, Experience, Terminal, CV, Contact, and Settings apps.
 - Desktop shortcuts for Projects, the CV, and Contact.
 - Light application windows with rounded corners, subtle depth, Linux-style title bars, and orange accents.
-- A guided startup that opens the Welcome window after a brief boot animation.
+- A guided startup that opens the Terminal window after a brief boot animation; the Welcome/About app remains one command or dock click away.
 - A recruiter-focused Welcome window split between a clear profile statement and a live-looking terminal summary.
 
 The visual design will remain professional: animation supports the information hierarchy and does not delay or obscure core content.
@@ -103,6 +103,11 @@ The interface uses categorical status and experience context. It does not claim 
 Provide a safe, deterministic command interface backed by a fixed command registry. Supported commands include:
 
 - `help`
+- `ls`
+- `cd <directory>`
+- `pwd`
+- `cat <file>`
+- `history`
 - `whoami`
 - `about`
 - `skills`
@@ -114,7 +119,7 @@ Provide a safe, deterministic command interface backed by a fixed command regist
 - `open <app>`
 - `lang en|fr`
 
-Unknown commands return a friendly localized message and suggest `help`. The terminal never evaluates arbitrary JavaScript or operating-system commands.
+The shell exposes a small virtual portfolio filesystem containing verified CV-derived folders and files. Unknown commands return a friendly localized message and suggest `help`. The terminal never evaluates arbitrary JavaScript or operating-system commands.
 
 ### CV
 
@@ -134,7 +139,7 @@ Provide the English/French switch, animation preference, and an option to replay
 
 - Show a lightweight Ahmed OS boot treatment for approximately 900 milliseconds on a first visit.
 - Provide an immediate Skip action.
-- Open the Welcome window after boot.
+- Open the Terminal window after boot so the visitor can immediately type, browse the virtual portfolio filesystem, or launch a graphical app with `open about`.
 - Skip nonessential motion when the user requests reduced motion.
 - Remember whether the visitor has completed the boot sequence; Settings can replay it.
 
