@@ -34,6 +34,36 @@ test.describe('Ahmed OS portfolio', () => {
     await expect(page.getByText('ProjectFlow + OpsPlatform')).toBeVisible()
   })
 
+  test('uses Mac traffic lights for window actions', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name === 'mobile', 'Traffic-light window controls are covered on desktop only')
+    await page.getByRole('button', { name: 'Skip boot' }).click()
+    const terminalWindow = page.locator('.app-window-terminal')
+    const terminalDock = page.locator('.dock:visible').getByRole('button', { name: 'Terminal' })
+
+    await terminalWindow.locator('.traffic-close').click()
+    await expect(terminalWindow).toHaveCount(0)
+    await terminalDock.click()
+    await expect(terminalWindow).toBeVisible()
+
+    await terminalWindow.locator('.traffic-minimize').click()
+    await expect(terminalWindow).toHaveCount(0)
+    await terminalDock.click()
+    await expect(terminalWindow).toBeVisible()
+
+    await terminalWindow.locator('.traffic-maximize').click()
+    await expect(terminalWindow).toHaveClass(/maximized/)
+    await terminalWindow.locator('.traffic-maximize').click()
+    await expect(terminalWindow).not.toHaveClass(/maximized/)
+  })
+
+  test('focuses the terminal input when its window body is clicked', async ({ page }) => {
+    await page.getByRole('button', { name: 'Skip boot' }).click()
+    const terminal = page.getByRole('textbox', { name: 'Terminal command' })
+    await terminal.evaluate((element) => element.blur())
+    await page.locator('.terminal-history').click()
+    await expect(terminal).toBeFocused()
+  })
+
   test('uses the mobile full-screen app mode', async ({ page }, testInfo) => {
     await page.getByRole('button', { name: 'Skip boot' }).click()
     await page.getByRole('button', { name: 'Contact' }).last().click()

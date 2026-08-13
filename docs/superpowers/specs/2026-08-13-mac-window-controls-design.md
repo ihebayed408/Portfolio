@@ -14,6 +14,7 @@ Make every desktop window use familiar macOS traffic-light controls while preser
 - The green traffic-light button maximizes an unmaximized window and restores a maximized window.
 - The separate right-side square Windows-style action buttons are removed so each title bar has one unambiguous control set.
 - Controls retain localized accessible labels (`Close`, `Minimize`, `Maximize`, `Restore`) and visible keyboard focus.
+- Clicking any non-control area of the Terminal window focuses its command input so keyboard entry never depends on clicking the prompt row.
 - Mobile keeps its existing single-app behavior: the traffic lights remain available for close/minimize/maximize semantics only where the responsive shell currently exposes them.
 
 ## Implementation
