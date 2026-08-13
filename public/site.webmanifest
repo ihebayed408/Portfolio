@@ -1,0 +1,9 @@
+{
+  "name": "Ahmed OS Portfolio",
+  "short_name": "Ahmed OS",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#300a24",
+  "theme_color": "#300a24",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
