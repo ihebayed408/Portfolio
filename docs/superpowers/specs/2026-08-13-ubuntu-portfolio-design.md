@@ -304,6 +304,14 @@ No runtime API request is required to render the portfolio.
 - Perform a final browser review at desktop, tablet, and mobile widths.
 - Verify the deployed Vercel URL and its critical flows after deployment.
 
+### Local User Acceptance Gate
+
+- Complete all automated verification before publishing the repository or creating a Vercel deployment.
+- Start the verified production-like site locally and provide Ahmed with the local URL.
+- Keep the site available while Ahmed tests the desktop, mobile, English, French, CV, and contact flows.
+- Address accepted findings and rerun the relevant automated checks.
+- Create the public GitHub repository and Vercel deployment only after Ahmed explicitly approves the local build.
+
 ## Repository and Deployment
 
 - Initialize the local project at `/Users/macbook/Desktop/Portfolio`.
@@ -325,8 +333,10 @@ No runtime API request is required to render the portfolio.
 6. Implement apps one at a time, beginning with Welcome and Projects.
 7. Complete accessibility, reduced motion, resilience, and performance work.
 8. Run the full local verification suite.
-9. Create and publish the GitHub repository.
-10. Deploy to Vercel and verify the production experience.
+9. Run local user acceptance testing and address accepted findings.
+10. Obtain Ahmed's explicit approval of the local build.
+11. Create and publish the GitHub repository.
+12. Deploy to Vercel and verify the production experience.
 
 ## Approved Decisions
 
@@ -338,4 +348,4 @@ No runtime API request is required to render the portfolio.
 - Public GitHub repository named `Portfolio`.
 - Vercel deployment.
 - Desktop window interactions with a deliberate single-app mobile adaptation.
-
+- Local testing and Ahmed's explicit approval before GitHub publication or Vercel deployment.
