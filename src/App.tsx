@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useReducer, useState } from 'react'
+import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react'
 import { content, getLocalizedContent } from './content/content'
 import { desktopReducer, initialDesktopState } from './core/desktop'
 import { defaultPreferences, readPreferences, writePreferences } from './core/persistence'
@@ -12,6 +12,7 @@ export function App() {
   const [locale, setLocale] = useState<Locale>(preferences.locale)
   const [reducedMotion, setReducedMotion] = useState(preferences.reducedMotion || (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches))
   const [state, dispatch] = useReducer(desktopReducer, { ...initialDesktopState, bootComplete: preferences.bootSeen })
+  const hasAutoLaunchedTerminal = useRef(false)
   const localized = useMemo(() => getLocalizedContent(locale), [locale])
 
   const updatePreferences = useCallback((updates: Partial<typeof preferences>) => {
@@ -55,10 +56,13 @@ export function App() {
   }, [preferences.bootSeen, state.bootComplete, updatePreferences])
 
   useEffect(() => {
-    if (state.bootComplete && state.windows.length === 0) dispatch({ type: 'open-app', appId: 'terminal' })
-  }, [state.bootComplete, state.windows.length])
+    if (state.bootComplete && !hasAutoLaunchedTerminal.current) {
+      hasAutoLaunchedTerminal.current = true
+      dispatch({ type: 'open-app', appId: 'terminal' })
+    }
+  }, [state.bootComplete])
 
-  const skipBoot = () => dispatch({ type: 'skip-boot' })
+  const skipBoot = useCallback(() => dispatch({ type: 'skip-boot' }), [])
 
   return <>{!state.bootComplete && <BootScreen content={localized} reducedMotion={reducedMotion} onSkip={skipBoot} />}<Desktop state={state} content={localized} locale={locale} reducedMotion={reducedMotion} dispatch={dispatch} onLanguageChange={changeLocale} onReducedMotionChange={changeReducedMotion} onReplayBoot={replayBoot} /></>
 }

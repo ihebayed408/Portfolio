@@ -137,7 +137,7 @@ Provide the English/French switch, animation preference, and an option to replay
 
 ### Boot Experience
 
-- Show a lightweight Ahmed OS boot treatment for approximately 900 milliseconds on a first visit.
+- Show a lightweight Ahmed OS boot treatment for up to 21 seconds on a first visit, then open the Terminal automatically.
 - Provide an immediate Skip action.
 - Open the Terminal window after boot so the visitor can immediately type, browse the virtual portfolio filesystem, or launch a graphical app with `open about`.
 - Skip nonessential motion when the user requests reduced motion.

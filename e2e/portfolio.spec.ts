@@ -15,6 +15,13 @@ test.describe('Ahmed OS portfolio', () => {
     await expect(page.locator('#projects-window-title')).toBeVisible()
   })
 
+  test('automatically leaves the boot screen after 21 seconds', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name === 'mobile', 'Automatic boot timing is covered once on desktop')
+    test.setTimeout(30_000)
+    await expect(page.getByRole('button', { name: 'Skip boot' })).toBeVisible()
+    await expect(page.locator('#terminal-window-title')).toBeVisible({ timeout: 22_500 })
+  })
+
   test('switches to French and runs a safe terminal command', async ({ page }) => {
     await page.getByRole('button', { name: 'Skip boot' }).click()
     await page.getByRole('button', { name: 'FR' }).click()
